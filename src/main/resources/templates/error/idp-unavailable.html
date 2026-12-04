@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Identity service unavailable')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('none')}"></header>
+<main th:replace="~{fragments/layout :: status('server', 'warning', null,
+    'Identity service unavailable',
+    'We can’t reach Meridian ID right now, so signing in is temporarily unavailable. Please try again in a few moments.',
+    '/sign-in', 'Try again')}"></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

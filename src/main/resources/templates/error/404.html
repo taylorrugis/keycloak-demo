@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Page not found')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('none')}"></header>
+<main th:replace="~{fragments/layout :: status('compass', 'brand', '404',
+    'Page not found',
+    'The page you’re looking for doesn’t exist or may have moved. Check the address, or head back to somewhere familiar.',
+    '/dashboard', 'Go to dashboard')}"></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

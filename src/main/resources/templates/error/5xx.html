@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Something went wrong')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('none')}"></header>
+<main th:replace="~{fragments/layout :: status('alert', 'warning', ${status},
+    'Something went wrong',
+    'An unexpected error occurred on our side. Please try again in a moment. If the problem continues, contact your administrator.',
+    '/dashboard', 'Go to dashboard')}"></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

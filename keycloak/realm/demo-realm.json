@@ -1,0 +1,130 @@
+{
+  "realm": "demo",
+  "enabled": true,
+  "displayName": "Meridian ID",
+  "displayNameHtml": "Meridian <strong>ID</strong>",
+  "loginTheme": "meridian",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": false,
+  "rememberMe": true,
+  "resetPasswordAllowed": false,
+  "verifyEmail": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "bruteForceProtected": true,
+  "sslRequired": "external",
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "accessTokenLifespan": 300,
+  "internationalizationEnabled": true,
+  "supportedLocales": ["en"],
+  "defaultLocale": "en",
+  "roles": {
+    "realm": [
+      {
+        "name": "user",
+        "description": "Standard Meridian portal access"
+      },
+      {
+        "name": "admin",
+        "description": "Administrative access to sign-in activity across all users"
+      },
+      {
+        "name": "offline_access",
+        "description": "Keycloak built-in: allows offline tokens"
+      },
+      {
+        "name": "uma_authorization",
+        "description": "Keycloak built-in: user-managed access"
+      },
+      {
+        "name": "default-roles-demo",
+        "description": "Roles granted to every new account",
+        "composite": true,
+        "composites": {
+          "realm": ["offline_access", "uma_authorization", "user"]
+        }
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-demo"
+  },
+  "clients": [
+    {
+      "clientId": "keycloak-demo-app",
+      "name": "Meridian Identity Portal",
+      "description": "Spring Boot web application (OpenID Connect confidential client)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "rootUrl": "http://localhost:8080",
+      "baseUrl": "/dashboard",
+      "redirectUris": ["http://localhost:8080/login/oauth2/code/keycloak"],
+      "webOrigins": ["http://localhost:8080"],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:8080/*",
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": ["web-origins", "acr", "basic", "profile", "email", "roles"],
+      "optionalClientScopes": ["offline_access"],
+      "protocolMappers": [
+        {
+          "name": "realm roles in ID token",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "multivalued": "true",
+            "claim.name": "roles",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "false",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "olivia.bennett",
+      "enabled": true,
+      "email": "olivia.bennett@meridian.example",
+      "emailVerified": true,
+      "firstName": "Olivia",
+      "lastName": "Bennett",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-demo", "admin"]
+    },
+    {
+      "username": "daniel.hughes",
+      "enabled": true,
+      "email": "daniel.hughes@meridian.example",
+      "emailVerified": true,
+      "firstName": "Daniel",
+      "lastName": "Hughes",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${DEMO_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["default-roles-demo"]
+    }
+  ]
+}

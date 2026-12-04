@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Administration')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('admin')}"></header>
+
+<main id="main">
+  <div class="container">
+    <header class="page-header">
+      <div class="page-header__inner">
+        <div>
+          <h1 class="page-header__title">Administration</h1>
+          <p class="page-header__subtitle">
+            Sign-in activity across every Meridian user. Visible only to the administrator role.
+          </p>
+        </div>
+        <div class="page-header__actions">
+          <a class="btn btn--secondary" th:href="${keycloakAdminUrl}" target="_blank" rel="noopener">
+            <svg th:replace="~{fragments/icons :: icon('server')}"></svg>
+            Keycloak admin console
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <a class="btn btn--secondary" th:href="@{/h2-console}" target="_blank" rel="noopener">
+            <svg th:replace="~{fragments/icons :: icon('database')}"></svg>
+            Audit database
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+      <section class="admin-stats" aria-label="Activity summary">
+        <article class="card stat">
+          <div class="stat__icon"><svg th:replace="~{fragments/icons :: icon('users')}"></svg></div>
+          <p class="stat__label">Unique users</p>
+          <p class="stat__value" th:text="${summary.uniqueUsers}">4</p>
+          <p class="stat__meta">With recorded activity</p>
+        </article>
+        <article class="card stat">
+          <div class="stat__icon"><svg th:replace="~{fragments/icons :: icon('login')}"></svg></div>
+          <p class="stat__label">Sign-ins today</p>
+          <p class="stat__value" th:text="${summary.signInsToday}">9</p>
+          <p class="stat__meta">Since midnight, UK time</p>
+        </article>
+        <article class="card stat">
+          <div class="stat__icon"><svg th:replace="~{fragments/icons :: icon('chart')}"></svg></div>
+          <p class="stat__label">Sign-ins this week</p>
+          <p class="stat__value" th:text="${summary.signInsLastSevenDays}">31</p>
+          <p class="stat__meta">Last seven days</p>
+        </article>
+      </section>
+
+      <section class="card" aria-labelledby="activity-title">
+        <div class="card__header">
+          <div>
+            <h2 id="activity-title" class="card__title">All activity</h2>
+            <p class="card__subtitle">Newest first. Filter by user or event type.</p>
+          </div>
+          <form class="filters" th:action="@{/admin}" method="get" role="search" aria-label="Filter activity">
+            <div class="field">
+              <label for="filter-user">User</label>
+              <select class="select" id="filter-user" name="user">
+                <option value="">All users</option>
+                <option th:each="name : ${usernames}" th:value="${name}" th:text="${name}"
+                        th:selected="${name == selectedUser}">olivia.bennett</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filter-type">Event</label>
+              <select class="select" id="filter-type" name="type">
+                <option value="">All events</option>
+                <option th:each="eventType : ${eventTypes}" th:value="${eventType}"
+                        th:text="${eventType.label}" th:selected="${eventType == selectedType}">Signed in</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary">Apply</button>
+            <a class="btn btn--ghost" th:href="@{/admin}"
+               th:if="${selectedUser != null or selectedType != null}">Clear</a>
+          </form>
+        </div>
+
+        <div class="table-wrap" th:unless="${#lists.isEmpty(rows)}">
+          <table class="table">
+            <caption class="visually-hidden">Sign-in activity for all users</caption>
+            <thead>
+              <tr>
+                <th scope="col">User</th>
+                <th scope="col">Event</th>
+                <th scope="col">When</th>
+                <th scope="col">Device</th>
+                <th scope="col">IP address</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="row : ${rows}">
+                <td>
+                  <span class="table__primary" th:text="${row.username}">olivia.bennett</span>
+                  <span class="table__secondary" th:text="${row.email}">olivia.bennett@meridian.example</span>
+                </td>
+                <td><span class="badge" th:classappend="'badge--' + ${row.eventType}" th:text="${row.eventLabel}">Signed in</span></td>
+                <td>
+                  <time th:datetime="${row.time.iso}" th:title="${row.time.absolute}"
+                        th:text="${row.time.relative}">3 minutes ago</time>
+                </td>
+                <td th:text="${row.device}">Chrome on Windows</td>
+                <td class="table__mono" th:text="${row.ipAddress ?: '—'}">127.0.0.1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(rows)}">
+          <svg th:replace="~{fragments/icons :: icon('inbox')}"></svg>
+          <strong>No matching activity</strong>
+          <span>Try a different user or event type.</span>
+        </div>
+
+        <nav class="pagination" aria-label="Activity pages" th:if="${results.totalElements > 0}">
+          <span th:with="first=${results.number * results.size + 1},
+                         last=${results.number * results.size + results.numberOfElements}"
+                th:text="'Showing ' + ${first} + '–' + ${last} + ' of ' + ${results.totalElements} + ' events'">
+            Showing 1–20 of 42 events
+          </span>
+          <div class="pagination__controls">
+            <a class="btn btn--secondary btn--sm" th:href="${previousPageUrl ?: '#'}"
+               th:attr="aria-disabled=${previousPageUrl == null} ? 'true' : null">Previous</a>
+            <a class="btn btn--secondary btn--sm" th:href="${nextPageUrl ?: '#'}"
+               th:attr="aria-disabled=${nextPageUrl == null} ? 'true' : null">Next</a>
+          </div>
+        </nav>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

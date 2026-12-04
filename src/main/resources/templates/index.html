@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Secure access, simplified')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('home')}"></header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <div class="banner" role="status" th:if="${signedOut}">
+        <svg th:replace="~{fragments/icons :: icon('check-circle')}"></svg>
+        <span>You have been signed out securely. Your Meridian ID session has ended.</span>
+        <button type="button" class="banner__close" data-close-banner aria-label="Dismiss message">
+          <svg th:replace="~{fragments/icons :: icon('x')}"></svg>
+        </button>
+      </div>
+
+      <div class="hero__grid">
+        <div>
+          <span class="eyebrow">Enterprise identity, centralised</span>
+          <h1 id="hero-title" class="hero__title">Secure access, <em>simplified.</em></h1>
+          <p class="hero__lead">
+            Meridian connects your people to every application through a single, trusted
+            sign-in, with role-based access and a complete audit trail built in.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" th:href="@{/sign-in}"
+               sec:authorize="!isAuthenticated()">
+              Sign in with Meridian ID
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </a>
+            <a class="btn btn--primary btn--lg" th:href="@{/dashboard}"
+               sec:authorize="isAuthenticated()">
+              Go to your dashboard
+              <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+            </a>
+            <a class="btn btn--secondary btn--lg" href="#how-it-works">See how it works</a>
+          </div>
+          <ul class="hero__assurance" aria-label="Security highlights">
+            <li><svg th:replace="~{fragments/icons :: icon('check')}"></svg>OpenID Connect certified flow</li>
+            <li><svg th:replace="~{fragments/icons :: icon('check')}"></svg>Passwords never reach the app</li>
+            <li><svg th:replace="~{fragments/icons :: icon('check')}"></svg>Every sign-in audited</li>
+          </ul>
+        </div>
+
+        <div class="session-visual" aria-hidden="true">
+          <div class="session-visual__card">
+            <div class="session-visual__header">
+              <span class="avatar">OB</span>
+              <div>
+                <strong>Olivia Bennett</strong>
+                <span>olivia.bennett@meridian.example</span>
+              </div>
+              <span class="badge badge--success">Verified</span>
+            </div>
+            <dl class="session-visual__rows">
+              <div class="session-visual__row"><dt>Identity provider</dt><dd>Meridian ID</dd></div>
+              <div class="session-visual__row"><dt>Roles</dt><dd>admin · user</dd></div>
+              <div class="session-visual__row"><dt>Session</dt><dd>Active · single sign-on</dd></div>
+            </dl>
+            <div class="session-visual__token">
+              <span>eyJhbGciOiJSUzI1NiJ9</span>.<span>eyJzdWIiOiI0ZjFjIiwicm9sZXMiOlsiYWRtaW4iXX0</span>.<span>Q2x5ZGVfc2lnbmF0dXJl</span>
+            </div>
+          </div>
+          <div class="session-visual__float session-visual__float--top">
+            <svg th:replace="~{fragments/icons :: icon('shield')}"></svg>
+            Token signature verified
+          </div>
+          <div class="session-visual__float session-visual__float--bottom">
+            <svg th:replace="~{fragments/icons :: icon('clock')}"></svg>
+            Signed in just now
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section__header">
+        <p class="section__kicker">Platform capabilities</p>
+        <h2 id="features-title" class="section__title">Identity that works for the whole organisation</h2>
+        <p class="section__lead">
+          One identity layer that every application can trust, managed centrally and
+          designed with security in mind from the start.
+        </p>
+      </header>
+      <div class="feature-grid">
+        <article class="card feature">
+          <div class="feature__icon"><svg th:replace="~{fragments/icons :: icon('key')}"></svg></div>
+          <h3>Single sign-on</h3>
+          <p>Sign in once and move between connected applications without being asked for your password again.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg th:replace="~{fragments/icons :: icon('users')}"></svg></div>
+          <h3>Role-based access</h3>
+          <p>Permissions follow roles assigned centrally, so people see exactly what they need and nothing more.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg th:replace="~{fragments/icons :: icon('layers')}"></svg></div>
+          <h3>Centralised identity</h3>
+          <p>Accounts, credentials and sessions are managed in one place, with self-service for everyday changes.</p>
+        </article>
+        <article class="card feature">
+          <div class="feature__icon"><svg th:replace="~{fragments/icons :: icon('clipboard')}"></svg></div>
+          <h3>Audit trail</h3>
+          <p>Every sign-in and sign-out is recorded with time, device and location for complete visibility.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="section section--tight" aria-labelledby="flow-title">
+    <div class="container">
+      <header class="section__header">
+        <p class="section__kicker">How it works</p>
+        <h2 id="flow-title" class="section__title">Three steps to a trusted session</h2>
+        <p class="section__lead">
+          Meridian uses the OpenID Connect standard: the application never sees your password,
+          only a signed confirmation of who you are.
+        </p>
+      </header>
+      <ol class="flow">
+        <li class="card flow__step">
+          <span class="flow__actor"><svg th:replace="~{fragments/icons :: icon('grid')}"></svg>Identity Portal</span>
+          <h3>You choose to sign in</h3>
+          <p>The portal redirects your browser to Meridian ID, the organisation's central identity service.</p>
+        </li>
+        <li class="card flow__step">
+          <span class="flow__actor"><svg th:replace="~{fragments/icons :: icon('shield')}"></svg>Meridian ID</span>
+          <h3>Meridian ID verifies you</h3>
+          <p>You enter your credentials on the identity service alone. It confirms who you are and which roles you hold.</p>
+        </li>
+        <li class="card flow__step">
+          <span class="flow__actor"><svg th:replace="~{fragments/icons :: icon('lock')}"></svg>Identity Portal</span>
+          <h3>You return, securely</h3>
+          <p>The portal receives cryptographically signed tokens and opens your personalised dashboard.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<aside class="demo-panel" aria-labelledby="demo-panel-title"
+       data-dismissible="demo-credentials"
+       th:if="${showDemoCredentials}" sec:authorize="!isAuthenticated()">
+  <div class="demo-panel__header">
+    <h2 id="demo-panel-title">
+      <svg th:replace="~{fragments/icons :: icon('info')}"></svg>
+      Demo accounts
+    </h2>
+    <button type="button" class="icon-button" data-dismiss aria-label="Hide demo accounts">
+      <svg th:replace="~{fragments/icons :: icon('x')}"></svg>
+    </button>
+  </div>
+  <ul class="demo-panel__list">
+    <li th:each="account : ${demoAccounts}">
+      <code th:text="${account.username}">olivia.bennett</code>
+      <span th:text="${account.description}">Administrator</span>
+    </li>
+  </ul>
+  <div class="demo-panel__password">
+    <span>Password <code id="demo-password" th:text="${demoPassword}">password</code></span>
+    <button type="button" class="btn btn--secondary btn--sm" data-copy-target="demo-password">
+      <svg th:replace="~{fragments/icons :: icon('copy')}"></svg>
+      <span data-copy-label>Copy</span>
+    </button>
+  </div>
+  <p class="demo-panel__note">New visitors can also create an account from the sign-in page.</p>
+</aside>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

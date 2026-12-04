@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Access restricted')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('none')}"></header>
+<main th:replace="~{fragments/layout :: status('lock', 'warning', '403',
+    'Access restricted',
+    'Your account doesn’t have permission to view this page. If you believe you should have access, please contact your administrator.',
+    '/dashboard', 'Return to dashboard')}"></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

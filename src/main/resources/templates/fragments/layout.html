@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      lang="en-GB">
+
+<head th:fragment="head(title)">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meridian Identity Portal: secure single sign-on for your organisation.">
+  <title th:text="${title} + ' · Meridian Identity Portal'">Meridian Identity Portal</title>
+  <link rel="icon" type="image/svg+xml" th:href="@{/favicon.svg}">
+  <link rel="preload" th:href="@{/fonts/InterVariable.woff2}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" th:href="@{/css/meridian.css}">
+  <script th:src="@{/js/app.js}" defer></script>
+</head>
+
+<body>
+
+<header th:fragment="header(active)" class="site-header">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="container site-header__inner">
+    <a class="brand" th:href="@{/}" aria-label="Meridian Identity Portal home">
+      <img class="brand__mark" th:src="@{/img/logo-mark.svg}" alt="" width="32" height="32">
+      <span class="brand__name">Meridian <span class="brand__product">Identity Portal</span></span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main" sec:authorize="isAuthenticated()">
+      <a class="site-nav__link" th:href="@{/dashboard}"
+         th:attr="aria-current=${active == 'dashboard'} ? 'page' : null">Dashboard</a>
+      <a class="site-nav__link" th:href="@{/admin}" sec:authorize="hasRole('ADMIN')"
+         th:attr="aria-current=${active == 'admin'} ? 'page' : null">Administration</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary" th:href="@{/sign-in}" sec:authorize="!isAuthenticated()">
+        Sign in
+        <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+      </a>
+
+      <details class="user-menu" sec:authorize="isAuthenticated()" th:if="${currentUser != null}">
+        <summary aria-label="Account menu">
+          <span class="avatar" aria-hidden="true" th:text="${currentUser.initials}">OB</span>
+          <span class="user-menu__name" th:text="${currentUser.displayName}">Olivia Bennett</span>
+          <svg th:replace="~{fragments/icons :: icon('chevron-down')}"></svg>
+        </summary>
+        <div class="user-menu__panel">
+          <div class="user-menu__identity">
+            <strong th:text="${currentUser.displayName}">Olivia Bennett</strong>
+            <span th:text="${currentUser.email ?: currentUser.username}">olivia.bennett@meridian.example</span>
+          </div>
+          <a class="user-menu__item user-menu__item--compact" th:href="@{/dashboard}">
+            <svg th:replace="~{fragments/icons :: icon('grid')}"></svg>
+            Dashboard
+          </a>
+          <a class="user-menu__item user-menu__item--compact" th:href="@{/admin}"
+             sec:authorize="hasRole('ADMIN')">
+            <svg th:replace="~{fragments/icons :: icon('chart')}"></svg>
+            Administration
+          </a>
+          <a class="user-menu__item" th:href="${accountConsoleUrl}" target="_blank" rel="noopener">
+            <svg th:replace="~{fragments/icons :: icon('settings')}"></svg>
+            Account settings
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <form th:action="@{/logout}" method="post">
+            <button type="submit" class="user-menu__item user-menu__item--danger">
+              <svg th:replace="~{fragments/icons :: icon('logout')}"></svg>
+              Sign out
+            </button>
+          </form>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<footer th:fragment="footer" class="site-footer">
+  <div class="container site-footer__inner">
+    <span>&copy; 2026 Meridian Identity Portal. Demonstration environment.</span>
+    <span class="tech-stack">
+      Built with
+      <strong>Spring Boot</strong><span class="tech-stack__dot" aria-hidden="true">·</span>
+      <strong>Keycloak</strong><span class="tech-stack__dot" aria-hidden="true">·</span>
+      <strong>OpenID Connect</strong>
+    </span>
+  </div>
+</footer>
+
+<!--/* Centred message page used by errors and sign-in problems. */-->
+<main th:fragment="status(icon, tone, code, heading, message, primaryHref, primaryLabel)"
+      id="main" class="status-page">
+  <section class="card status-card" aria-labelledby="status-heading">
+    <div class="status-card__icon" th:classappend="${tone == 'warning'} ? 'status-card__icon--warning'">
+      <svg th:replace="~{fragments/icons :: icon(${icon})}"></svg>
+    </div>
+    <p class="status-card__code" th:if="${code != null}" th:text="${code}">404</p>
+    <h1 id="status-heading" th:text="${heading}">Heading</h1>
+    <p th:text="${message}">Message</p>
+    <div class="status-card__actions">
+      <a class="btn btn--primary" th:href="@{${primaryHref}}">
+        <th:block th:text="${primaryLabel}">Continue</th:block>
+        <svg th:replace="~{fragments/icons :: icon('arrow-right')}"></svg>
+      </a>
+      <a class="btn btn--secondary" th:href="@{/}" th:if="${primaryHref != '/'}">Back to home</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

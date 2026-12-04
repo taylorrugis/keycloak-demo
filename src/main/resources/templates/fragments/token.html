@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<body>
+<!--/* Decoded token: labelled claims, then the encoded token and JSON on demand. */-->
+<th:block th:fragment="panel(token, id)">
+  <div class="empty-state" th:if="${token == null}">
+    <svg th:replace="~{fragments/icons :: icon('ticket')}"></svg>
+    <strong>This token can’t be displayed</strong>
+    <span>It isn’t a JSON Web Token, so its contents are only readable by the identity service.</span>
+  </div>
+  <th:block th:if="${token != null}">
+    <div class="token-meta">
+      <span th:text="'Signed with ' + ${token.algorithm}">Signed with RS256</span>
+      <span th:text="${#lists.size(token.claims)} + ' claims'">18 claims</span>
+      <span>Issued by Meridian ID</span>
+    </div>
+
+    <div class="claims-card table-wrap">
+      <table class="table table--claims">
+        <caption class="visually-hidden">Token claims</caption>
+        <thead>
+          <tr>
+            <th scope="col">Claim</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="claim : ${token.claims}">
+            <td>
+              <span class="table__primary" th:text="${claim.label}">Expires</span>
+              <code class="table__secondary" th:text="${claim.name}">exp</code>
+            </td>
+            <td>
+              <span class="claim-value" th:text="${claim.value}">4 Dec 2026, 14:37 GMT</span>
+              <span class="claim-hint" th:if="${claim.hint != null}" th:text="${claim.hint}">in 5 minutes</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <details class="raw-token">
+      <summary>Encoded token and JSON</summary>
+      <div class="raw-token__body">
+        <div class="raw-token__toolbar">
+          <span class="raw-token__legend" aria-hidden="true">
+            <span class="jwt-header">Header</span>
+            <span class="jwt-payload">Payload</span>
+            <span class="jwt-signature">Signature</span>
+          </span>
+          <button type="button" class="btn btn--secondary btn--sm" th:attr="data-copy-target=${id} + '-raw'">
+            <svg th:replace="~{fragments/icons :: icon('copy')}"></svg>
+            <span data-copy-label>Copy token</span>
+          </button>
+        </div>
+        <pre class="code-block" th:id="${id} + '-raw'" data-jwt th:text="${token.raw}">eyJ...</pre>
+        <div class="raw-token__toolbar raw-token__toolbar--spaced">
+          <span>Decoded payload</span>
+        </div>
+        <pre class="code-block" th:text="${token.payloadJson}">{}</pre>
+      </div>
+    </details>
+  </th:block>
+</th:block>
+</body>
+</html>

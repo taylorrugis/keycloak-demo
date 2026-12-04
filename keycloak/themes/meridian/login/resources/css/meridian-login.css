@@ -1,0 +1,360 @@
+/*
+ * Meridian ID: overrides for Keycloak's classic login theme.
+ * Tokens mirror src/main/resources/static/css/meridian.css; keep both in step.
+ */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/InterVariable.woff2") format("woff2");
+}
+
+:root {
+  --mrd-ink: #0f172a;
+  --mrd-ink-soft: #334155;
+  --mrd-muted: #5b6478;
+  --mrd-line: #e3e7ef;
+  --mrd-line-strong: #cfd5e1;
+  --mrd-canvas: #f5f6fb;
+  --mrd-brand: #4338ca;
+  --mrd-brand-strong: #312e81;
+  --mrd-brand-deep: #1e1b4b;
+  --mrd-brand-soft: #eef0ff;
+  --mrd-brand-tint: #c7d2fe;
+  --mrd-danger: #b42318;
+  --mrd-danger-soft: #fdecea;
+  --mrd-success: #047857;
+  --mrd-success-soft: #e7f8f1;
+  --mrd-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mrd-radius: 10px;
+  --mrd-radius-lg: 22px;
+  --mrd-shadow-lg: 0 24px 60px -18px rgb(30 27 75 / 28%), 0 6px 16px rgb(15 23 42 / 6%);
+  --mrd-focus: 0 0 0 3px #fff, 0 0 0 5px var(--mrd-brand);
+}
+
+/* ---------- Page ---------- */
+
+.login-pf body,
+.login-pf-page {
+  font-family: var(--mrd-font);
+  color: var(--mrd-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.login-pf body {
+  background:
+    radial-gradient(60% 70% at 85% 0%, rgb(99 102 241 / 20%), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgb(14 165 233 / 12%), transparent 70%),
+    var(--mrd-canvas);
+  background-attachment: fixed;
+}
+
+.login-pf-page {
+  padding: 56px 16px 40px;
+}
+
+/* ---------- Brand header ---------- */
+
+.login-pf-page .login-pf-page-header {
+  margin-bottom: 28px;
+}
+
+#kc-header-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  color: var(--mrd-ink);
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-transform: none;
+  white-space: normal;
+}
+
+#kc-header-wrapper::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  margin-right: 12px;
+  background: url("../img/logo-mark.svg") center / contain no-repeat;
+}
+
+#kc-header-wrapper strong {
+  margin-left: 0.3em;
+  color: var(--mrd-brand);
+  font-weight: 650;
+}
+
+/* ---------- Card ---------- */
+
+.login-pf-page .card-pf {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 40px 40px 32px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-top: 0;
+  border-radius: var(--mrd-radius-lg);
+  background: rgb(255 255 255 / 94%);
+  box-shadow: var(--mrd-shadow-lg);
+}
+
+.login-pf-page .login-pf-header {
+  margin-bottom: 24px;
+}
+
+.login-pf-page .login-pf-header h1,
+#kc-page-title {
+  margin: 0;
+  color: var(--mrd-ink);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.login-pf-page .login-pf-header h1::after {
+  content: "Use your Meridian ID to continue to the Identity Portal.";
+  display: block;
+  margin-top: 6px;
+  color: var(--mrd-muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Only the sign-in page gets the subtitle above. */
+body:not([data-page-id="login-login"]) .login-pf-header h1::after {
+  content: none;
+}
+
+/* ---------- Form ---------- */
+
+.login-pf-page .pf-c-form__label,
+.login-pf-page .pf-c-form__label-text,
+.login-pf-page label {
+  color: var(--mrd-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-pf-page .form-group {
+  margin-bottom: 18px;
+}
+
+.login-pf-page .pf-c-form-control {
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--mrd-line-strong);
+  border-radius: var(--mrd-radius);
+  background: #fff;
+  color: var(--mrd-ink);
+  font-family: var(--mrd-font);
+  font-size: 15px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 5%);
+  transition: border-color 160ms, box-shadow 160ms;
+}
+
+.login-pf-page .pf-c-form-control:hover {
+  border-color: var(--mrd-brand-tint);
+}
+
+.login-pf-page .pf-c-form-control:focus {
+  border-color: var(--mrd-brand);
+  outline: none;
+  box-shadow: 0 0 0 3px rgb(67 56 202 / 18%);
+}
+
+.login-pf-page .pf-c-form-control[aria-invalid="true"] {
+  border-color: var(--mrd-danger);
+}
+
+.login-pf-page .pf-c-input-group {
+  border-radius: var(--mrd-radius);
+}
+
+.login-pf-page .pf-c-input-group .pf-c-form-control {
+  border-radius: var(--mrd-radius) 0 0 var(--mrd-radius);
+}
+
+.login-pf-page .pf-c-input-group .pf-c-button.pf-m-control {
+  border: 1px solid var(--mrd-line-strong);
+  border-left: 0;
+  border-radius: 0 var(--mrd-radius) var(--mrd-radius) 0;
+  background: #fff;
+  color: var(--mrd-muted);
+}
+
+.login-pf-page .pf-c-input-group .pf-c-button.pf-m-control::after {
+  border: 0;
+}
+
+#kc-form-options {
+  margin-bottom: 8px;
+}
+
+#kc-form-options .checkbox label {
+  color: var(--mrd-muted);
+  font-weight: 500;
+}
+
+/* ---------- Buttons ---------- */
+
+.login-pf-page .pf-c-button.pf-m-primary,
+.login-pf-page .btn-primary,
+.login-pf-page input[type="submit"].pf-c-button {
+  height: 48px;
+  border: 0;
+  border-radius: var(--mrd-radius);
+  background: var(--mrd-brand);
+  color: #fff;
+  font-family: var(--mrd-font);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(30 27 75 / 30%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  transition: background 160ms, transform 160ms, box-shadow 160ms;
+}
+
+.login-pf-page .pf-c-button.pf-m-primary:hover,
+.login-pf-page .btn-primary:hover {
+  background: var(--mrd-brand-strong);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgb(30 27 75 / 30%);
+}
+
+.login-pf-page .pf-c-button.pf-m-primary::after {
+  border: 0;
+}
+
+.login-pf-page .pf-c-button.pf-m-secondary,
+.login-pf-page .btn-default {
+  height: 48px;
+  border: 1px solid var(--mrd-line-strong);
+  border-radius: var(--mrd-radius);
+  background: #fff;
+  color: var(--mrd-ink);
+  font-weight: 600;
+}
+
+.login-pf-page :focus-visible {
+  outline: none;
+  box-shadow: var(--mrd-focus);
+}
+
+/* ---------- Links and footer ---------- */
+
+.login-pf-page a {
+  color: var(--mrd-brand);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.login-pf-page a:hover {
+  color: var(--mrd-brand-strong);
+}
+
+#kc-info,
+.login-pf-page .login-pf-signup {
+  margin: 24px 0 0;
+  padding: 20px 0 4px;
+  border-top: 1px solid var(--mrd-line);
+  background: none;
+  color: var(--mrd-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+#kc-info-wrapper {
+  padding: 0;
+  background: none;
+  font-size: 14px;
+}
+
+#kc-registration-container,
+#kc-registration {
+  padding: 0;
+}
+
+/* ---------- Alerts ---------- */
+
+.login-pf-page .pf-c-alert {
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border: 1px solid #b7e4cf;
+  border-radius: var(--mrd-radius);
+  background: var(--mrd-success-soft);
+  color: #065f46;
+  font-size: 14px;
+}
+
+.login-pf-page .pf-c-alert::before {
+  display: none;
+}
+
+.login-pf-page .pf-c-alert.pf-m-danger,
+.login-pf-page .alert-error {
+  border-color: #f5c2bd;
+  background: var(--mrd-danger-soft);
+  color: var(--mrd-danger);
+}
+
+.login-pf-page .pf-c-alert.pf-m-warning {
+  border-color: #f3d9a4;
+  background: #fef6e4;
+  color: #a16207;
+}
+
+.login-pf-page .pf-c-alert.pf-m-info {
+  border-color: var(--mrd-brand-tint);
+  background: var(--mrd-brand-soft);
+  color: var(--mrd-brand-strong);
+}
+
+.login-pf-page .pf-c-alert__title {
+  color: inherit;
+  font-weight: 500;
+}
+
+.login-pf-page .pf-m-error,
+.login-pf-page .kc-feedback-text {
+  color: var(--mrd-danger);
+}
+
+/* ---------- Attempted username (second step screens) ---------- */
+
+#kc-username {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 1px solid var(--mrd-line);
+  border-radius: var(--mrd-radius);
+  background: var(--mrd-canvas);
+}
+
+#kc-attempted-username {
+  font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 767px) {
+  .login-pf-page {
+    padding-top: 32px;
+  }
+
+  .login-pf-page .card-pf {
+    padding: 28px 22px 24px;
+    border-radius: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

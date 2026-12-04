@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Request could not be completed')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('none')}"></header>
+<main th:replace="~{fragments/layout :: status('info', 'brand', ${status},
+    'We couldn’t complete that request',
+    'Something about the request wasn’t quite right. Please go back and try again.',
+    '/dashboard', 'Go to dashboard')}"></main>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

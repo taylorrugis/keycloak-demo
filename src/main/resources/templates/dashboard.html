@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en-GB">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header('dashboard')}"></header>
+
+<main id="main">
+  <div class="container">
+    <header class="page-header">
+      <div class="page-header__inner">
+        <div>
+          <h1 class="page-header__title"
+              th:text="(${previousSignIn != null} ? 'Welcome back, ' : 'Welcome, ') + ${profile.displayName}">
+            Welcome back, Olivia Bennett
+          </h1>
+          <p class="page-header__subtitle">
+            You are signed in through Meridian ID. Here is an overview of your account and
+            recent activity.
+          </p>
+        </div>
+        <div class="page-header__actions">
+          <a class="btn btn--secondary" th:href="${accountConsoleUrl}" target="_blank" rel="noopener">
+            <svg th:replace="~{fragments/icons :: icon('settings')}"></svg>
+            Manage account
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-body">
+      <div class="overview">
+        <section class="card card__body profile" aria-labelledby="profile-title">
+          <h2 id="profile-title" class="visually-hidden">Your profile</h2>
+          <div class="profile__identity">
+            <span class="avatar avatar--xl" aria-hidden="true" th:text="${profile.initials}">OB</span>
+            <div>
+              <p class="profile__name" th:text="${profile.displayName}">Olivia Bennett</p>
+              <p class="profile__username" th:text="'@' + ${profile.username}">@olivia.bennett</p>
+            </div>
+          </div>
+          <dl class="detail-list">
+            <div>
+              <dt>Email address</dt>
+              <dd>
+                <span th:text="${profile.email ?: 'Not provided'}">olivia.bennett@meridian.example</span>
+                <span class="badge badge--success" th:if="${profile.email != null and profile.emailVerified}">Verified</span>
+                <span class="badge badge--warning" th:if="${profile.email != null and !profile.emailVerified}">Unverified</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Roles</dt>
+              <dd>
+                <span class="chip" th:each="role : ${profile.roles}"
+                      th:classappend="${role == 'admin'} ? 'chip--admin'" th:text="${role}">user</span>
+                <span th:if="${#lists.isEmpty(profile.roles)}">No roles assigned</span>
+              </dd>
+            </div>
+            <div>
+              <dt>User ID</dt>
+              <dd class="mono" th:text="${profile.subject}">4f1c2a9e-…</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="overview__side">
+          <section class="stats" aria-label="Sign-in summary">
+            <article class="card stat">
+              <div class="stat__icon"><svg th:replace="~{fragments/icons :: icon('clock')}"></svg></div>
+              <p class="stat__label">Previous sign-in</p>
+              <th:block th:if="${previousSignIn != null}">
+                <p class="stat__value stat__value--text">
+                  <time th:datetime="${previousSignIn.iso}" th:title="${previousSignIn.absolute}"
+                        th:text="${previousSignIn.relative}">2 days ago</time>
+                </p>
+                <p class="stat__meta" th:text="${previousSignIn.absolute}">2 Dec 2026, 09:14 GMT</p>
+              </th:block>
+              <th:block th:if="${previousSignIn == null}">
+                <p class="stat__value stat__value--text">First visit</p>
+                <p class="stat__meta">This is your first sign-in. Welcome aboard.</p>
+              </th:block>
+            </article>
+            <article class="card stat">
+              <div class="stat__icon"><svg th:replace="~{fragments/icons :: icon('login')}"></svg></div>
+              <p class="stat__label">Total sign-ins</p>
+              <p class="stat__value" th:text="${totalSignIns}">12</p>
+              <p class="stat__meta">Recorded by this portal</p>
+            </article>
+            <article class="card stat">
+              <div class="stat__icon"><svg th:replace="~{fragments/icons :: icon('shield')}"></svg></div>
+              <p class="stat__label">Session started</p>
+              <th:block th:if="${sessionStarted != null}">
+                <p class="stat__value stat__value--text">
+                  <time th:datetime="${sessionStarted.iso}" th:title="${sessionStarted.absolute}"
+                        th:text="${sessionStarted.relative}">just now</time>
+                </p>
+                <p class="stat__meta" th:text="${sessionStarted.absolute}">4 Dec 2026, 14:32 GMT</p>
+              </th:block>
+              <p class="stat__value stat__value--text" th:if="${sessionStarted == null}">Unknown</p>
+            </article>
+          </section>
+
+          <aside class="explainer">
+            <svg th:replace="~{fragments/icons :: icon('info')}"></svg>
+            <div>
+              <h2>How this page knows who you are</h2>
+              <p>
+                Meridian ID issued this portal a signed ID token describing you, and an access
+                token for calling protected services. Both are shown below, decoded, so you can see
+                exactly what is shared. Your password was never sent to this application.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <section class="card" aria-label="Activity and tokens" data-tabs>
+        <div class="tabs__list" role="tablist" aria-label="Account details">
+          <button type="button" class="tabs__tab" role="tab" id="tab-activity"
+                  aria-controls="panel-activity" aria-selected="true">
+            <svg th:replace="~{fragments/icons :: icon('activity')}"></svg>
+            Recent activity
+          </button>
+          <button type="button" class="tabs__tab" role="tab" id="tab-id-token"
+                  aria-controls="panel-id-token" aria-selected="false">
+            <svg th:replace="~{fragments/icons :: icon('id-card')}"></svg>
+            ID token
+          </button>
+          <button type="button" class="tabs__tab" role="tab" id="tab-access-token"
+                  aria-controls="panel-access-token" aria-selected="false">
+            <svg th:replace="~{fragments/icons :: icon('ticket')}"></svg>
+            Access token
+          </button>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-activity" aria-labelledby="tab-activity" tabindex="0">
+          <p class="tabs__intro">
+            Your ten most recent sign-ins and sign-outs. If you don't recognise an entry, change
+            your password from Account settings and contact your administrator.
+          </p>
+          <div class="claims-card table-wrap" th:unless="${#lists.isEmpty(activity)}">
+            <table class="table">
+              <caption class="visually-hidden">Recent sign-in activity</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Event</th>
+                  <th scope="col">When</th>
+                  <th scope="col">Device</th>
+                  <th scope="col">IP address</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="row : ${activity}">
+                  <td><span class="badge" th:classappend="'badge--' + ${row.eventType}" th:text="${row.eventLabel}">Signed in</span></td>
+                  <td>
+                    <time th:datetime="${row.time.iso}" th:title="${row.time.absolute}"
+                          th:text="${row.time.relative}">3 minutes ago</time>
+                  </td>
+                  <td th:text="${row.device}">Chrome on Windows</td>
+                  <td class="table__mono" th:text="${row.ipAddress ?: '—'}">127.0.0.1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state" th:if="${#lists.isEmpty(activity)}">
+            <svg th:replace="~{fragments/icons :: icon('inbox')}"></svg>
+            <strong>No activity yet</strong>
+            <span>Your sign-ins will appear here.</span>
+          </div>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-id-token" aria-labelledby="tab-id-token" tabindex="0">
+          <p class="tabs__intro">
+            The <strong>ID token</strong> tells this portal who you are. It is signed by Meridian ID,
+            so the portal can trust its contents without asking for your password.
+          </p>
+          <th:block th:replace="~{fragments/token :: panel(${idToken}, 'id-token')}"></th:block>
+        </div>
+
+        <div class="tabs__panel" role="tabpanel" id="panel-access-token" aria-labelledby="tab-access-token" tabindex="0">
+          <p class="tabs__intro">
+            The <strong>access token</strong> lets this portal call protected services on your
+            behalf. It is short-lived and renewed automatically while your session is active.
+          </p>
+          <th:block th:replace="~{fragments/token :: panel(${accessToken}, 'access-token')}"></th:block>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
